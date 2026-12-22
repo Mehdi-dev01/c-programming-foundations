@@ -1,34 +1,34 @@
 #include <stdio.h>
 
-int main(){
-    int a,b ,c, temp;
+int main(void) {
+    int a, b, c, temp;
 
-    printf("Enter Tree numbers: ");
-    scanf("%d %d %d", &a, &b, &c);
+    printf("Enter three integers: ");
 
-    int min =a;
-    int mid = b;
-    int max = c;
-
-
-    if (b<= a){
-        min = b;
-        mid = a;
+    if (scanf("%d %d %d", &a, &b, &c) != 3) {
+        printf("Invalid input.\n");
+        return 1;
     }
 
-    if (max <= mid){
-        temp = max;
-        max = mid;
-        mid = temp;
+    if (a > b) {
+        temp = a;
+        a = b;
+        b = temp;
     }
 
-    if (mid <= min){
-        temp =mid;
-        mid =min;
-        min = temp;
+    if (b > c) {
+        temp = b;
+        b = c;
+        c = temp;
     }
 
-    printf("%d , %d, %d",min, mid, max);
+    if (a > b) {
+        temp = a;
+        a = b;
+        b = temp;
+    }
+
+    printf("%d, %d, %d\n", a, b, c);
+
     return 0;
-
 }
