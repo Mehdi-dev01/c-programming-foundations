@@ -10,3 +10,5 @@ bin/
 
 # Temporary files
 *.tmp
+main
+

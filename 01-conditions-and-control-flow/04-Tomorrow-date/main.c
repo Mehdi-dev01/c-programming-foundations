@@ -26,16 +26,18 @@ int main(){
         return 1;
     }
 
-    if (day < day_in_month){
     day++;
-    }else if (month<12){
-    month++;
+    if (day > day_in_month) {
     day = 1;
-    }else{
-    day = 1; month = 1; year++;
-    }
+    month++;
 
-printf("%d/%d/%d\n", day, month, year);
+    if (month > 12) {
+        month = 1;
+        year++;
+    }
+}
+
+printf("%02d/%02d/%04d\n", day, month, year);
 return 0;
 
 
